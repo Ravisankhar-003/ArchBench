@@ -1,0 +1,36 @@
+name: ArchBench CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and run C unit tests (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p build
+          gcc -std=c11 -Wall -Wextra -Wpedantic -O1 tests/test_stats.c -o build/test_stats -lm
+          ./build/test_stats
+
+      - name: Build and run C unit tests (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p build
+          gcc -std=c11 -Wall -Wextra -Wpedantic -O1 tests/test_stats.c -o build/test_stats.exe -lm
+          ./build/test_stats.exe
+
+      - name: Run quick multi-opt benchmark suite
+        run: python scripts/run_suite.py --quick --no-plots

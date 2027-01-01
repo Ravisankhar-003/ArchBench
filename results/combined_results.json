@@ -1,0 +1,1847 @@
+{
+  "schema_version": "2.0",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "python": "3.14.3"
+  },
+  "runs": {
+    "-O0": {
+      "meta": {
+        "project": "ArchBench v2.0",
+        "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "opt_level": "-O0",
+        "compiler": "GCC 15.2.0",
+        "os": "Windows",
+        "arch": "x86_64",
+        "logical_cores": 20,
+        "pinned_core": 0,
+        "rdtsc_enabled": true,
+        "trials": 15,
+        "base_iterations": 2000000,
+        "quick_mode": false
+      },
+      "calling_conventions": [
+        {
+          "name": "scalar_by_value",
+          "category": "scalar",
+          "detail": "3x uint64_t passed in registers",
+          "size_bytes": 24,
+          "ns_per_op": {
+            "mean": 2.6185,
+            "median": 2.5955,
+            "stddev": 0.2706,
+            "min": 2.1583,
+            "max": 3.0482,
+            "p95": 3.0342,
+            "cv_pct": 10.33,
+            "ci95": 0.1369,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 7.3392,
+            "median": 7.2693,
+            "stddev": 0.7583,
+            "min": 6.05,
+            "max": 8.5443,
+            "p95": 8.5052,
+            "cv_pct": 10.33,
+            "ci95": 0.3838,
+            "n": 15
+          }
+        },
+        {
+          "name": "scalar_by_ptr",
+          "category": "scalar",
+          "detail": "3x const uint64_t* dereferenced",
+          "size_bytes": 24,
+          "ns_per_op": {
+            "mean": 2.5547,
+            "median": 2.6407,
+            "stddev": 0.3344,
+            "min": 1.9671,
+            "max": 3.1555,
+            "p95": 2.9871,
+            "cv_pct": 13.09,
+            "ci95": 0.1692,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 7.1609,
+            "median": 7.4021,
+            "stddev": 0.9373,
+            "min": 5.5137,
+            "max": 8.8452,
+            "p95": 8.3729,
+            "cv_pct": 13.09,
+            "ci95": 0.4744,
+            "n": 15
+          }
+        },
+        {
+          "name": "array_bracket_param",
+          "category": "array_decay",
+          "detail": "int arr[] (decays to pointer in C)",
+          "size_bytes": 512,
+          "ns_per_op": {
+            "mean": 136.6294,
+            "median": 135.2636,
+            "stddev": 18.4677,
+            "min": 111.5788,
+            "max": 182.6324,
+            "p95": 163.4261,
+            "cv_pct": 13.52,
+            "ci95": 9.3459,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 382.9829,
+            "median": 379.1479,
+            "stddev": 51.7687,
+            "min": 312.7603,
+            "max": 511.9409,
+            "p95": 458.0979,
+            "cv_pct": 13.52,
+            "ci95": 26.1986,
+            "n": 15
+          }
+        },
+        {
+          "name": "array_pointer_param",
+          "category": "array_decay",
+          "detail": "int *arr (explicit pointer)",
+          "size_bytes": 512,
+          "ns_per_op": {
+            "mean": 127.313,
+            "median": 127.7924,
+            "stddev": 8.333,
+            "min": 114.0292,
+            "max": 142.2096,
+            "p95": 138.1762,
+            "cv_pct": 6.55,
+            "ci95": 4.2171,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 356.8688,
+            "median": 358.2164,
+            "stddev": 23.3579,
+            "min": 319.6338,
+            "max": 398.6237,
+            "p95": 387.32,
+            "cv_pct": 6.55,
+            "ci95": 11.8207,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_16B_value",
+          "category": "struct",
+          "detail": "True pass-by-value (16 B)",
+          "size_bytes": 16,
+          "ns_per_op": {
+            "mean": 2.4416,
+            "median": 2.4144,
+            "stddev": 0.2685,
+            "min": 2.0909,
+            "max": 3.0046,
+            "p95": 2.8711,
+            "cv_pct": 11.0,
+            "ci95": 0.1359,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 6.8434,
+            "median": 6.7672,
+            "stddev": 0.7526,
+            "min": 5.8609,
+            "max": 8.422,
+            "p95": 8.0472,
+            "cv_pct": 11.0,
+            "ci95": 0.3809,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_16B_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (16 B)",
+          "size_bytes": 16,
+          "ns_per_op": {
+            "mean": 2.6281,
+            "median": 2.6231,
+            "stddev": 0.3894,
+            "min": 2.2148,
+            "max": 3.7046,
+            "p95": 3.1866,
+            "cv_pct": 14.82,
+            "ci95": 0.1971,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 7.3661,
+            "median": 7.3527,
+            "stddev": 1.0913,
+            "min": 6.2082,
+            "max": 10.3833,
+            "p95": 8.9313,
+            "cv_pct": 14.82,
+            "ci95": 0.5523,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_64B_value",
+          "category": "struct",
+          "detail": "True pass-by-value (64 B = 1 cache line)",
+          "size_bytes": 64,
+          "ns_per_op": {
+            "mean": 4.2223,
+            "median": 4.0666,
+            "stddev": 1.1193,
+            "min": 2.9209,
+            "max": 6.5838,
+            "p95": 5.9219,
+            "cv_pct": 26.51,
+            "ci95": 0.5664,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 11.8344,
+            "median": 11.3976,
+            "stddev": 3.137,
+            "min": 8.1872,
+            "max": 18.4536,
+            "p95": 16.5976,
+            "cv_pct": 26.51,
+            "ci95": 1.5875,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_64B_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (64 B)",
+          "size_bytes": 64,
+          "ns_per_op": {
+            "mean": 2.5469,
+            "median": 2.5365,
+            "stddev": 0.5553,
+            "min": 1.9026,
+            "max": 3.6309,
+            "p95": 3.5427,
+            "cv_pct": 21.8,
+            "ci95": 0.281,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 7.1382,
+            "median": 7.1084,
+            "stddev": 1.5562,
+            "min": 5.3331,
+            "max": 10.1764,
+            "p95": 9.9292,
+            "cv_pct": 21.8,
+            "ci95": 0.7876,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_256B_value",
+          "category": "struct",
+          "detail": "True pass-by-value (256 B)",
+          "size_bytes": 256,
+          "ns_per_op": {
+            "mean": 7.3313,
+            "median": 7.1795,
+            "stddev": 0.4313,
+            "min": 6.7729,
+            "max": 8.388,
+            "p95": 8.0503,
+            "cv_pct": 5.88,
+            "ci95": 0.2183,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 20.5495,
+            "median": 20.1236,
+            "stddev": 1.2089,
+            "min": 18.9843,
+            "max": 23.5113,
+            "p95": 22.5649,
+            "cv_pct": 5.88,
+            "ci95": 0.6118,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_256B_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (256 B)",
+          "size_bytes": 256,
+          "ns_per_op": {
+            "mean": 2.4826,
+            "median": 2.5452,
+            "stddev": 0.2874,
+            "min": 2.0354,
+            "max": 2.93,
+            "p95": 2.9058,
+            "cv_pct": 11.58,
+            "ci95": 0.1455,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 6.9587,
+            "median": 7.1341,
+            "stddev": 0.8056,
+            "min": 5.705,
+            "max": 8.2125,
+            "p95": 8.1446,
+            "cv_pct": 11.58,
+            "ci95": 0.4077,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_1KB_value",
+          "category": "struct",
+          "detail": "True pass-by-value (1024 B)",
+          "size_bytes": 1024,
+          "ns_per_op": {
+            "mean": 20.0436,
+            "median": 19.9264,
+            "stddev": 1.6691,
+            "min": 18.0822,
+            "max": 23.5944,
+            "p95": 23.3848,
+            "cv_pct": 8.33,
+            "ci95": 0.8447,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 56.1809,
+            "median": 55.8539,
+            "stddev": 4.6783,
+            "min": 50.6807,
+            "max": 66.1338,
+            "p95": 65.5466,
+            "cv_pct": 8.33,
+            "ci95": 2.3676,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_1KB_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (1024 B)",
+          "size_bytes": 1024,
+          "ns_per_op": {
+            "mean": 2.2699,
+            "median": 2.172,
+            "stddev": 0.4133,
+            "min": 1.8792,
+            "max": 3.4762,
+            "p95": 2.9114,
+            "cv_pct": 18.21,
+            "ci95": 0.2092,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 6.3622,
+            "median": 6.087,
+            "stddev": 1.1585,
+            "min": 5.2673,
+            "max": 9.7433,
+            "p95": 8.1602,
+            "cv_pct": 18.21,
+            "ci95": 0.5863,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_4KB_value",
+          "category": "struct",
+          "detail": "True pass-by-value (4096 B = 1 page)",
+          "size_bytes": 4096,
+          "ns_per_op": {
+            "mean": 50.6108,
+            "median": 49.9258,
+            "stddev": 5.5035,
+            "min": 43.6582,
+            "max": 68.5152,
+            "p95": 58.7176,
+            "cv_pct": 10.87,
+            "ci95": 2.7851,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 141.8645,
+            "median": 139.9452,
+            "stddev": 15.4272,
+            "min": 122.3754,
+            "max": 192.0547,
+            "p95": 164.5875,
+            "cv_pct": 10.87,
+            "ci95": 7.8073,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_4KB_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (4096 B)",
+          "size_bytes": 4096,
+          "ns_per_op": {
+            "mean": 2.568,
+            "median": 2.313,
+            "stddev": 0.7673,
+            "min": 1.879,
+            "max": 4.248,
+            "p95": 4.0411,
+            "cv_pct": 29.88,
+            "ci95": 0.3883,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 7.1976,
+            "median": 6.483,
+            "stddev": 2.1502,
+            "min": 5.2673,
+            "max": 11.9073,
+            "p95": 11.3266,
+            "cv_pct": 29.87,
+            "ci95": 1.0882,
+            "n": 15
+          }
+        }
+      ],
+      "cache_latency": [
+        {
+          "size_kb": 4,
+          "median_ns": 2.9194,
+          "min_ns": 2.6031,
+          "max_ns": 3.1507,
+          "median_cycles": 8.18
+        },
+        {
+          "size_kb": 8,
+          "median_ns": 3.1358,
+          "min_ns": 2.5193,
+          "max_ns": 3.6841,
+          "median_cycles": 8.79
+        },
+        {
+          "size_kb": 16,
+          "median_ns": 3.3667,
+          "min_ns": 3.1101,
+          "max_ns": 4.8083,
+          "median_cycles": 9.44
+        },
+        {
+          "size_kb": 32,
+          "median_ns": 3.0852,
+          "min_ns": 2.7674,
+          "max_ns": 4.2636,
+          "median_cycles": 8.65
+        },
+        {
+          "size_kb": 64,
+          "median_ns": 4.3845,
+          "min_ns": 3.9429,
+          "max_ns": 5.8039,
+          "median_cycles": 12.29
+        },
+        {
+          "size_kb": 128,
+          "median_ns": 5.8154,
+          "min_ns": 5.5761,
+          "max_ns": 7.1818,
+          "median_cycles": 16.3
+        },
+        {
+          "size_kb": 256,
+          "median_ns": 6.5044,
+          "min_ns": 5.9181,
+          "max_ns": 7.1174,
+          "median_cycles": 18.23
+        },
+        {
+          "size_kb": 512,
+          "median_ns": 7.4199,
+          "min_ns": 6.9756,
+          "max_ns": 7.8619,
+          "median_cycles": 20.8
+        },
+        {
+          "size_kb": 1024,
+          "median_ns": 8.027,
+          "min_ns": 7.3704,
+          "max_ns": 9.8427,
+          "median_cycles": 22.5
+        },
+        {
+          "size_kb": 2048,
+          "median_ns": 19.3002,
+          "min_ns": 18.885,
+          "max_ns": 19.862,
+          "median_cycles": 54.1
+        },
+        {
+          "size_kb": 4096,
+          "median_ns": 28.8628,
+          "min_ns": 26.8229,
+          "max_ns": 35.6119,
+          "median_cycles": 80.9
+        },
+        {
+          "size_kb": 8192,
+          "median_ns": 59.6161,
+          "min_ns": 48.3132,
+          "max_ns": 107.6762,
+          "median_cycles": 167.11
+        },
+        {
+          "size_kb": 16384,
+          "median_ns": 112.3354,
+          "min_ns": 102.1787,
+          "max_ns": 155.538,
+          "median_cycles": 314.89
+        },
+        {
+          "size_kb": 32768,
+          "median_ns": 141.3118,
+          "min_ns": 137.4252,
+          "max_ns": 148.9184,
+          "median_cycles": 396.12
+        }
+      ],
+      "stride_sweep": [
+        {
+          "stride_elements": 1,
+          "stride_bytes": 4,
+          "median_ns": 2.9804,
+          "effective_bw_gbs": 1.3421
+        },
+        {
+          "stride_elements": 2,
+          "stride_bytes": 8,
+          "median_ns": 2.9197,
+          "effective_bw_gbs": 1.37
+        },
+        {
+          "stride_elements": 4,
+          "stride_bytes": 16,
+          "median_ns": 2.761,
+          "effective_bw_gbs": 1.4487
+        },
+        {
+          "stride_elements": 8,
+          "stride_bytes": 32,
+          "median_ns": 3.0349,
+          "effective_bw_gbs": 1.318
+        },
+        {
+          "stride_elements": 16,
+          "stride_bytes": 64,
+          "median_ns": 4.0171,
+          "effective_bw_gbs": 0.9958
+        },
+        {
+          "stride_elements": 32,
+          "stride_bytes": 128,
+          "median_ns": 5.9868,
+          "effective_bw_gbs": 0.6681
+        },
+        {
+          "stride_elements": 64,
+          "stride_bytes": 256,
+          "median_ns": 7.402,
+          "effective_bw_gbs": 0.5404
+        },
+        {
+          "stride_elements": 128,
+          "stride_bytes": 512,
+          "median_ns": 14.3158,
+          "effective_bw_gbs": 0.2794
+        }
+      ],
+      "stack_probe": {
+        "direction": "downward",
+        "avg_frame_bytes": 128,
+        "frames": [
+          {
+            "depth": 0,
+            "address": "0x0000009bc5ffba30",
+            "delta_bytes": 0
+          },
+          {
+            "depth": 1,
+            "address": "0x0000009bc5ffb9b0",
+            "delta_bytes": -128
+          },
+          {
+            "depth": 2,
+            "address": "0x0000009bc5ffb930",
+            "delta_bytes": -128
+          },
+          {
+            "depth": 3,
+            "address": "0x0000009bc5ffb8b0",
+            "delta_bytes": -128
+          },
+          {
+            "depth": 4,
+            "address": "0x0000009bc5ffb830",
+            "delta_bytes": -128
+          },
+          {
+            "depth": 5,
+            "address": "0x0000009bc5ffb7b0",
+            "delta_bytes": -128
+          },
+          {
+            "depth": 6,
+            "address": "0x0000009bc5ffb730",
+            "delta_bytes": -128
+          },
+          {
+            "depth": 7,
+            "address": "0x0000009bc5ffb6b0",
+            "delta_bytes": -128
+          }
+        ]
+      },
+      "iron_law": {
+        "instruction_count": 100000000,
+        "cpi": 1.0,
+        "clock_ghz": 3.5,
+        "theoretical_ms": 28.571429
+      }
+    },
+    "-O2": {
+      "meta": {
+        "project": "ArchBench v2.0",
+        "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "opt_level": "-O2",
+        "compiler": "GCC 15.2.0",
+        "os": "Windows",
+        "arch": "x86_64",
+        "logical_cores": 20,
+        "pinned_core": 0,
+        "rdtsc_enabled": true,
+        "trials": 15,
+        "base_iterations": 2000000,
+        "quick_mode": false
+      },
+      "calling_conventions": [
+        {
+          "name": "scalar_by_value",
+          "category": "scalar",
+          "detail": "3x uint64_t passed in registers",
+          "size_bytes": 24,
+          "ns_per_op": {
+            "mean": 0.7474,
+            "median": 0.699,
+            "stddev": 0.122,
+            "min": 0.6308,
+            "max": 1.012,
+            "p95": 0.9873,
+            "cv_pct": 16.32,
+            "ci95": 0.0617,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.0947,
+            "median": 1.9589,
+            "stddev": 0.3418,
+            "min": 1.7681,
+            "max": 2.8368,
+            "p95": 2.7673,
+            "cv_pct": 16.32,
+            "ci95": 0.173,
+            "n": 15
+          }
+        },
+        {
+          "name": "scalar_by_ptr",
+          "category": "scalar",
+          "detail": "3x const uint64_t* dereferenced",
+          "size_bytes": 24,
+          "ns_per_op": {
+            "mean": 0.8054,
+            "median": 0.7714,
+            "stddev": 0.1709,
+            "min": 0.6336,
+            "max": 1.292,
+            "p95": 1.0764,
+            "cv_pct": 21.22,
+            "ci95": 0.0865,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.2572,
+            "median": 2.1623,
+            "stddev": 0.4788,
+            "min": 1.7758,
+            "max": 3.6204,
+            "p95": 3.0165,
+            "cv_pct": 21.21,
+            "ci95": 0.2423,
+            "n": 15
+          }
+        },
+        {
+          "name": "array_bracket_param",
+          "category": "array_decay",
+          "detail": "int arr[] (decays to pointer in C)",
+          "size_bytes": 512,
+          "ns_per_op": {
+            "mean": 35.969,
+            "median": 32.0712,
+            "stddev": 9.2525,
+            "min": 28.5552,
+            "max": 58.1492,
+            "p95": 55.4175,
+            "cv_pct": 25.72,
+            "ci95": 4.6824,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 100.8179,
+            "median": 89.8929,
+            "stddev": 25.9352,
+            "min": 80.0325,
+            "max": 162.9926,
+            "p95": 155.3331,
+            "cv_pct": 25.72,
+            "ci95": 13.125,
+            "n": 15
+          }
+        },
+        {
+          "name": "array_pointer_param",
+          "category": "array_decay",
+          "detail": "int *arr (explicit pointer)",
+          "size_bytes": 512,
+          "ns_per_op": {
+            "mean": 38.1586,
+            "median": 38.1776,
+            "stddev": 5.0371,
+            "min": 30.0992,
+            "max": 47.4252,
+            "p95": 46.6784,
+            "cv_pct": 13.2,
+            "ci95": 2.5491,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 106.9549,
+            "median": 107.0046,
+            "stddev": 14.1189,
+            "min": 84.364,
+            "max": 132.9347,
+            "p95": 130.8375,
+            "cv_pct": 13.2,
+            "ci95": 7.1451,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_16B_value",
+          "category": "struct",
+          "detail": "True pass-by-value (16 B)",
+          "size_bytes": 16,
+          "ns_per_op": {
+            "mean": 1.0348,
+            "median": 1.0521,
+            "stddev": 0.3191,
+            "min": 0.6293,
+            "max": 1.5236,
+            "p95": 1.4421,
+            "cv_pct": 30.84,
+            "ci95": 0.1615,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.9004,
+            "median": 2.9489,
+            "stddev": 0.8944,
+            "min": 1.7639,
+            "max": 4.2704,
+            "p95": 4.0421,
+            "cv_pct": 30.84,
+            "ci95": 0.4526,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_16B_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (16 B)",
+          "size_bytes": 16,
+          "ns_per_op": {
+            "mean": 0.8264,
+            "median": 0.719,
+            "stddev": 0.1994,
+            "min": 0.6385,
+            "max": 1.2413,
+            "p95": 1.1212,
+            "cv_pct": 24.12,
+            "ci95": 0.1009,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.3163,
+            "median": 2.0152,
+            "stddev": 0.5588,
+            "min": 1.7897,
+            "max": 3.4792,
+            "p95": 3.1424,
+            "cv_pct": 24.12,
+            "ci95": 0.2828,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_64B_value",
+          "category": "struct",
+          "detail": "True pass-by-value (64 B = 1 cache line)",
+          "size_bytes": 64,
+          "ns_per_op": {
+            "mean": 1.5904,
+            "median": 1.4644,
+            "stddev": 0.3634,
+            "min": 1.2453,
+            "max": 2.6871,
+            "p95": 2.1621,
+            "cv_pct": 22.85,
+            "ci95": 0.1839,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 4.4579,
+            "median": 4.1046,
+            "stddev": 1.0186,
+            "min": 3.4905,
+            "max": 7.5321,
+            "p95": 6.0602,
+            "cv_pct": 22.85,
+            "ci95": 0.5155,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_64B_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (64 B)",
+          "size_bytes": 64,
+          "ns_per_op": {
+            "mean": 0.7958,
+            "median": 0.7575,
+            "stddev": 0.1338,
+            "min": 0.628,
+            "max": 1.0108,
+            "p95": 0.9943,
+            "cv_pct": 16.82,
+            "ci95": 0.0677,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.2304,
+            "median": 2.1232,
+            "stddev": 0.3751,
+            "min": 1.7605,
+            "max": 2.8328,
+            "p95": 2.787,
+            "cv_pct": 16.82,
+            "ci95": 0.1898,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_256B_value",
+          "category": "struct",
+          "detail": "True pass-by-value (256 B)",
+          "size_bytes": 256,
+          "ns_per_op": {
+            "mean": 3.5745,
+            "median": 3.5935,
+            "stddev": 0.1822,
+            "min": 3.2931,
+            "max": 3.9055,
+            "p95": 3.8776,
+            "cv_pct": 5.1,
+            "ci95": 0.0922,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 10.0191,
+            "median": 10.0726,
+            "stddev": 0.5108,
+            "min": 9.2301,
+            "max": 10.947,
+            "p95": 10.8687,
+            "cv_pct": 5.1,
+            "ci95": 0.2585,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_256B_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (256 B)",
+          "size_bytes": 256,
+          "ns_per_op": {
+            "mean": 0.784,
+            "median": 0.7883,
+            "stddev": 0.1295,
+            "min": 0.6303,
+            "max": 1.0404,
+            "p95": 1.0037,
+            "cv_pct": 16.52,
+            "ci95": 0.0655,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.1975,
+            "median": 2.2096,
+            "stddev": 0.3628,
+            "min": 1.7668,
+            "max": 2.9159,
+            "p95": 2.813,
+            "cv_pct": 16.51,
+            "ci95": 0.1836,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_1KB_value",
+          "category": "struct",
+          "detail": "True pass-by-value (1024 B)",
+          "size_bytes": 1024,
+          "ns_per_op": {
+            "mean": 19.5643,
+            "median": 18.9742,
+            "stddev": 2.5879,
+            "min": 16.744,
+            "max": 25.1238,
+            "p95": 24.4742,
+            "cv_pct": 13.23,
+            "ci95": 1.3096,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 54.8385,
+            "median": 53.1852,
+            "stddev": 7.2543,
+            "min": 46.9338,
+            "max": 70.421,
+            "p95": 68.6011,
+            "cv_pct": 13.23,
+            "ci95": 3.6712,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_1KB_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (1024 B)",
+          "size_bytes": 1024,
+          "ns_per_op": {
+            "mean": 0.7893,
+            "median": 0.6352,
+            "stddev": 0.399,
+            "min": 0.6264,
+            "max": 2.1316,
+            "p95": 1.4646,
+            "cv_pct": 50.55,
+            "ci95": 0.2019,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.212,
+            "median": 1.7793,
+            "stddev": 1.1182,
+            "min": 1.7558,
+            "max": 5.9739,
+            "p95": 4.1032,
+            "cv_pct": 50.55,
+            "ci95": 0.5659,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_4KB_value",
+          "category": "struct",
+          "detail": "True pass-by-value (4096 B = 1 page)",
+          "size_bytes": 4096,
+          "ns_per_op": {
+            "mean": 47.857,
+            "median": 47.569,
+            "stddev": 2.571,
+            "min": 44.4148,
+            "max": 52.9168,
+            "p95": 52.0905,
+            "cv_pct": 5.37,
+            "ci95": 1.3011,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 134.1465,
+            "median": 133.3382,
+            "stddev": 7.2062,
+            "min": 124.4981,
+            "max": 148.33,
+            "p95": 146.012,
+            "cv_pct": 5.37,
+            "ci95": 3.6468,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_4KB_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (4096 B)",
+          "size_bytes": 4096,
+          "ns_per_op": {
+            "mean": 0.8477,
+            "median": 0.704,
+            "stddev": 0.3578,
+            "min": 0.6264,
+            "max": 1.9692,
+            "p95": 1.4842,
+            "cv_pct": 42.21,
+            "ci95": 0.1811,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.3753,
+            "median": 1.973,
+            "stddev": 1.0025,
+            "min": 1.7558,
+            "max": 5.5192,
+            "p95": 4.1574,
+            "cv_pct": 42.2,
+            "ci95": 0.5073,
+            "n": 15
+          }
+        }
+      ],
+      "cache_latency": [
+        {
+          "size_kb": 4,
+          "median_ns": 2.1986,
+          "min_ns": 1.566,
+          "max_ns": 2.5926,
+          "median_cycles": 6.16
+        },
+        {
+          "size_kb": 8,
+          "median_ns": 2.1927,
+          "min_ns": 1.677,
+          "max_ns": 2.829,
+          "median_cycles": 6.15
+        },
+        {
+          "size_kb": 16,
+          "median_ns": 1.814,
+          "min_ns": 1.6383,
+          "max_ns": 2.1488,
+          "median_cycles": 5.08
+        },
+        {
+          "size_kb": 32,
+          "median_ns": 2.1711,
+          "min_ns": 1.5959,
+          "max_ns": 2.4927,
+          "median_cycles": 6.08
+        },
+        {
+          "size_kb": 64,
+          "median_ns": 2.9584,
+          "min_ns": 2.4947,
+          "max_ns": 3.3542,
+          "median_cycles": 8.29
+        },
+        {
+          "size_kb": 128,
+          "median_ns": 4.2162,
+          "min_ns": 3.6885,
+          "max_ns": 6.1539,
+          "median_cycles": 11.82
+        },
+        {
+          "size_kb": 256,
+          "median_ns": 4.9163,
+          "min_ns": 4.3608,
+          "max_ns": 5.1522,
+          "median_cycles": 13.78
+        },
+        {
+          "size_kb": 512,
+          "median_ns": 5.8999,
+          "min_ns": 5.6887,
+          "max_ns": 6.4426,
+          "median_cycles": 16.54
+        },
+        {
+          "size_kb": 1024,
+          "median_ns": 9.5181,
+          "min_ns": 8.0372,
+          "max_ns": 11.8465,
+          "median_cycles": 26.68
+        },
+        {
+          "size_kb": 2048,
+          "median_ns": 18.3822,
+          "min_ns": 17.7289,
+          "max_ns": 26.1579,
+          "median_cycles": 51.52
+        },
+        {
+          "size_kb": 4096,
+          "median_ns": 26.0677,
+          "min_ns": 24.6403,
+          "max_ns": 29.9792,
+          "median_cycles": 73.07
+        },
+        {
+          "size_kb": 8192,
+          "median_ns": 56.0245,
+          "min_ns": 39.3833,
+          "max_ns": 56.7545,
+          "median_cycles": 157.04
+        },
+        {
+          "size_kb": 16384,
+          "median_ns": 114.8913,
+          "min_ns": 105.8617,
+          "max_ns": 125.0308,
+          "median_cycles": 322.06
+        },
+        {
+          "size_kb": 32768,
+          "median_ns": 143.6126,
+          "min_ns": 136.5054,
+          "max_ns": 147.8199,
+          "median_cycles": 402.57
+        }
+      ],
+      "stride_sweep": [
+        {
+          "stride_elements": 1,
+          "stride_bytes": 4,
+          "median_ns": 0.6036,
+          "effective_bw_gbs": 6.6265
+        },
+        {
+          "stride_elements": 2,
+          "stride_bytes": 8,
+          "median_ns": 0.7731,
+          "effective_bw_gbs": 5.1742
+        },
+        {
+          "stride_elements": 4,
+          "stride_bytes": 16,
+          "median_ns": 1.0635,
+          "effective_bw_gbs": 3.761
+        },
+        {
+          "stride_elements": 8,
+          "stride_bytes": 32,
+          "median_ns": 2.0193,
+          "effective_bw_gbs": 1.9809
+        },
+        {
+          "stride_elements": 16,
+          "stride_bytes": 64,
+          "median_ns": 3.7458,
+          "effective_bw_gbs": 1.0679
+        },
+        {
+          "stride_elements": 32,
+          "stride_bytes": 128,
+          "median_ns": 6.0265,
+          "effective_bw_gbs": 0.6637
+        },
+        {
+          "stride_elements": 64,
+          "stride_bytes": 256,
+          "median_ns": 8.4114,
+          "effective_bw_gbs": 0.4755
+        },
+        {
+          "stride_elements": 128,
+          "stride_bytes": 512,
+          "median_ns": 8.8043,
+          "effective_bw_gbs": 0.4543
+        }
+      ],
+      "stack_probe": {
+        "direction": "downward",
+        "avg_frame_bytes": 112,
+        "frames": [
+          {
+            "depth": 0,
+            "address": "0x000000a9b01fba70",
+            "delta_bytes": 0
+          },
+          {
+            "depth": 1,
+            "address": "0x000000a9b01fba00",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 2,
+            "address": "0x000000a9b01fb990",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 3,
+            "address": "0x000000a9b01fb920",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 4,
+            "address": "0x000000a9b01fb8b0",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 5,
+            "address": "0x000000a9b01fb840",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 6,
+            "address": "0x000000a9b01fb7d0",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 7,
+            "address": "0x000000a9b01fb760",
+            "delta_bytes": -112
+          }
+        ]
+      },
+      "iron_law": {
+        "instruction_count": 100000000,
+        "cpi": 1.0,
+        "clock_ghz": 3.5,
+        "theoretical_ms": 28.571429
+      }
+    },
+    "-O3": {
+      "meta": {
+        "project": "ArchBench v2.0",
+        "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+        "opt_level": "-O3",
+        "compiler": "GCC 15.2.0",
+        "os": "Windows",
+        "arch": "x86_64",
+        "logical_cores": 20,
+        "pinned_core": 0,
+        "rdtsc_enabled": true,
+        "trials": 15,
+        "base_iterations": 2000000,
+        "quick_mode": false
+      },
+      "calling_conventions": [
+        {
+          "name": "scalar_by_value",
+          "category": "scalar",
+          "detail": "3x uint64_t passed in registers",
+          "size_bytes": 24,
+          "ns_per_op": {
+            "mean": 1.234,
+            "median": 1.0964,
+            "stddev": 0.4507,
+            "min": 0.6491,
+            "max": 2.1091,
+            "p95": 1.9725,
+            "cv_pct": 36.52,
+            "ci95": 0.2281,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 3.4586,
+            "median": 3.0735,
+            "stddev": 1.263,
+            "min": 1.8193,
+            "max": 5.9106,
+            "p95": 5.5283,
+            "cv_pct": 36.52,
+            "ci95": 0.6392,
+            "n": 15
+          }
+        },
+        {
+          "name": "scalar_by_ptr",
+          "category": "scalar",
+          "detail": "3x const uint64_t* dereferenced",
+          "size_bytes": 24,
+          "ns_per_op": {
+            "mean": 0.917,
+            "median": 0.806,
+            "stddev": 0.2672,
+            "min": 0.6264,
+            "max": 1.4241,
+            "p95": 1.344,
+            "cv_pct": 29.14,
+            "ci95": 0.1352,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.5703,
+            "median": 2.2587,
+            "stddev": 0.7489,
+            "min": 1.756,
+            "max": 3.9915,
+            "p95": 3.7673,
+            "cv_pct": 29.14,
+            "ci95": 0.379,
+            "n": 15
+          }
+        },
+        {
+          "name": "array_bracket_param",
+          "category": "array_decay",
+          "detail": "int arr[] (decays to pointer in C)",
+          "size_bytes": 512,
+          "ns_per_op": {
+            "mean": 16.0201,
+            "median": 15.6832,
+            "stddev": 1.2141,
+            "min": 13.8412,
+            "max": 17.996,
+            "p95": 17.791,
+            "cv_pct": 7.58,
+            "ci95": 0.6144,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 44.9039,
+            "median": 43.9566,
+            "stddev": 3.4029,
+            "min": 38.7981,
+            "max": 50.443,
+            "p95": 49.8675,
+            "cv_pct": 7.58,
+            "ci95": 1.7221,
+            "n": 15
+          }
+        },
+        {
+          "name": "array_pointer_param",
+          "category": "array_decay",
+          "detail": "int *arr (explicit pointer)",
+          "size_bytes": 512,
+          "ns_per_op": {
+            "mean": 15.7102,
+            "median": 15.7336,
+            "stddev": 1.4669,
+            "min": 12.676,
+            "max": 17.9392,
+            "p95": 17.93,
+            "cv_pct": 9.34,
+            "ci95": 0.7424,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 44.0352,
+            "median": 44.1015,
+            "stddev": 4.1117,
+            "min": 35.5311,
+            "max": 50.2827,
+            "p95": 50.2568,
+            "cv_pct": 9.34,
+            "ci95": 2.0808,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_16B_value",
+          "category": "struct",
+          "detail": "True pass-by-value (16 B)",
+          "size_bytes": 16,
+          "ns_per_op": {
+            "mean": 0.9165,
+            "median": 0.853,
+            "stddev": 0.2664,
+            "min": 0.6286,
+            "max": 1.4842,
+            "p95": 1.3425,
+            "cv_pct": 29.06,
+            "ci95": 0.1348,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.5689,
+            "median": 2.3906,
+            "stddev": 0.7465,
+            "min": 1.762,
+            "max": 4.1599,
+            "p95": 3.7628,
+            "cv_pct": 29.06,
+            "ci95": 0.3778,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_16B_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (16 B)",
+          "size_bytes": 16,
+          "ns_per_op": {
+            "mean": 0.8519,
+            "median": 0.7954,
+            "stddev": 0.1922,
+            "min": 0.6338,
+            "max": 1.2207,
+            "p95": 1.1518,
+            "cv_pct": 22.57,
+            "ci95": 0.0973,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.3877,
+            "median": 2.2296,
+            "stddev": 0.5388,
+            "min": 1.7765,
+            "max": 3.4213,
+            "p95": 3.2284,
+            "cv_pct": 22.57,
+            "ci95": 0.2727,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_64B_value",
+          "category": "struct",
+          "detail": "True pass-by-value (64 B = 1 cache line)",
+          "size_bytes": 64,
+          "ns_per_op": {
+            "mean": 1.72,
+            "median": 1.6548,
+            "stddev": 0.267,
+            "min": 1.3824,
+            "max": 2.3045,
+            "p95": 2.1079,
+            "cv_pct": 15.52,
+            "ci95": 0.1351,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 4.8211,
+            "median": 4.6385,
+            "stddev": 0.7482,
+            "min": 3.8752,
+            "max": 6.4595,
+            "p95": 5.9085,
+            "cv_pct": 15.52,
+            "ci95": 0.3787,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_64B_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (64 B)",
+          "size_bytes": 64,
+          "ns_per_op": {
+            "mean": 0.8676,
+            "median": 0.7748,
+            "stddev": 0.2806,
+            "min": 0.6305,
+            "max": 1.6049,
+            "p95": 1.3554,
+            "cv_pct": 32.35,
+            "ci95": 0.142,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.4317,
+            "median": 2.1717,
+            "stddev": 0.7863,
+            "min": 1.7673,
+            "max": 4.4975,
+            "p95": 3.7985,
+            "cv_pct": 32.34,
+            "ci95": 0.3979,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_256B_value",
+          "category": "struct",
+          "detail": "True pass-by-value (256 B)",
+          "size_bytes": 256,
+          "ns_per_op": {
+            "mean": 4.3976,
+            "median": 4.3133,
+            "stddev": 0.4847,
+            "min": 3.5621,
+            "max": 5.1589,
+            "p95": 5.1156,
+            "cv_pct": 11.02,
+            "ci95": 0.2453,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 12.3258,
+            "median": 12.0895,
+            "stddev": 1.3588,
+            "min": 9.9834,
+            "max": 14.4599,
+            "p95": 14.3385,
+            "cv_pct": 11.02,
+            "ci95": 0.6876,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_256B_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (256 B)",
+          "size_bytes": 256,
+          "ns_per_op": {
+            "mean": 0.8581,
+            "median": 0.7732,
+            "stddev": 0.2593,
+            "min": 0.6263,
+            "max": 1.4236,
+            "p95": 1.3645,
+            "cv_pct": 30.22,
+            "ci95": 0.1312,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.4027,
+            "median": 2.1674,
+            "stddev": 0.7222,
+            "min": 1.7557,
+            "max": 3.9891,
+            "p95": 3.8005,
+            "cv_pct": 30.06,
+            "ci95": 0.3655,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_1KB_value",
+          "category": "struct",
+          "detail": "True pass-by-value (1024 B)",
+          "size_bytes": 1024,
+          "ns_per_op": {
+            "mean": 23.7366,
+            "median": 23.668,
+            "stddev": 1.7512,
+            "min": 19.5592,
+            "max": 26.721,
+            "p95": 26.4025,
+            "cv_pct": 7.38,
+            "ci95": 0.8862,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 66.5317,
+            "median": 66.3399,
+            "stddev": 4.9093,
+            "min": 54.8195,
+            "max": 74.8988,
+            "p95": 74.005,
+            "cv_pct": 7.38,
+            "ci95": 2.4844,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_1KB_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (1024 B)",
+          "size_bytes": 1024,
+          "ns_per_op": {
+            "mean": 0.9988,
+            "median": 0.6542,
+            "stddev": 0.6263,
+            "min": 0.6264,
+            "max": 2.3376,
+            "p95": 2.1125,
+            "cv_pct": 62.7,
+            "ci95": 0.3169,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.7989,
+            "median": 1.8331,
+            "stddev": 1.7545,
+            "min": 1.7558,
+            "max": 6.5497,
+            "p95": 5.9199,
+            "cv_pct": 62.69,
+            "ci95": 0.8879,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_4KB_value",
+          "category": "struct",
+          "detail": "True pass-by-value (4096 B = 1 page)",
+          "size_bytes": 4096,
+          "ns_per_op": {
+            "mean": 57.1118,
+            "median": 57.1956,
+            "stddev": 1.9661,
+            "min": 54.1326,
+            "max": 61.3202,
+            "p95": 60.0301,
+            "cv_pct": 3.44,
+            "ci95": 0.995,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 160.0885,
+            "median": 160.3249,
+            "stddev": 5.5117,
+            "min": 151.7387,
+            "max": 171.8877,
+            "p95": 168.2685,
+            "cv_pct": 3.44,
+            "ci95": 2.7893,
+            "n": 15
+          }
+        },
+        {
+          "name": "struct_4KB_ptr",
+          "category": "struct",
+          "detail": "Pass-by-const-pointer (4096 B)",
+          "size_bytes": 4096,
+          "ns_per_op": {
+            "mean": 0.8729,
+            "median": 0.7776,
+            "stddev": 0.2969,
+            "min": 0.6264,
+            "max": 1.5396,
+            "p95": 1.5046,
+            "cv_pct": 34.01,
+            "ci95": 0.1502,
+            "n": 15
+          },
+          "cycles_per_op": {
+            "mean": 2.4461,
+            "median": 2.1795,
+            "stddev": 0.8311,
+            "min": 1.7558,
+            "max": 4.3149,
+            "p95": 4.2138,
+            "cv_pct": 33.98,
+            "ci95": 0.4206,
+            "n": 15
+          }
+        }
+      ],
+      "cache_latency": [
+        {
+          "size_kb": 4,
+          "median_ns": 1.9123,
+          "min_ns": 1.5804,
+          "max_ns": 2.6607,
+          "median_cycles": 5.36
+        },
+        {
+          "size_kb": 8,
+          "median_ns": 2.3462,
+          "min_ns": 1.5664,
+          "max_ns": 2.7206,
+          "median_cycles": 6.58
+        },
+        {
+          "size_kb": 16,
+          "median_ns": 1.862,
+          "min_ns": 1.6095,
+          "max_ns": 2.2615,
+          "median_cycles": 5.22
+        },
+        {
+          "size_kb": 32,
+          "median_ns": 2.0489,
+          "min_ns": 1.6179,
+          "max_ns": 3.1212,
+          "median_cycles": 5.74
+        },
+        {
+          "size_kb": 64,
+          "median_ns": 3.3383,
+          "min_ns": 2.5408,
+          "max_ns": 3.4746,
+          "median_cycles": 9.35
+        },
+        {
+          "size_kb": 128,
+          "median_ns": 5.0683,
+          "min_ns": 4.1553,
+          "max_ns": 6.4201,
+          "median_cycles": 14.2
+        },
+        {
+          "size_kb": 256,
+          "median_ns": 6.341,
+          "min_ns": 5.8861,
+          "max_ns": 6.5796,
+          "median_cycles": 17.77
+        },
+        {
+          "size_kb": 512,
+          "median_ns": 7.1643,
+          "min_ns": 7.0261,
+          "max_ns": 7.6623,
+          "median_cycles": 20.08
+        },
+        {
+          "size_kb": 1024,
+          "median_ns": 13.3138,
+          "min_ns": 12.0204,
+          "max_ns": 14.0146,
+          "median_cycles": 37.32
+        },
+        {
+          "size_kb": 2048,
+          "median_ns": 28.3434,
+          "min_ns": 22.2726,
+          "max_ns": 31.8258,
+          "median_cycles": 79.45
+        },
+        {
+          "size_kb": 4096,
+          "median_ns": 96.461,
+          "min_ns": 85.1238,
+          "max_ns": 106.0756,
+          "median_cycles": 270.4
+        },
+        {
+          "size_kb": 8192,
+          "median_ns": 176.9741,
+          "min_ns": 148.8232,
+          "max_ns": 182.5726,
+          "median_cycles": 496.09
+        },
+        {
+          "size_kb": 16384,
+          "median_ns": 164.2116,
+          "min_ns": 145.4527,
+          "max_ns": 186.5337,
+          "median_cycles": 460.31
+        },
+        {
+          "size_kb": 32768,
+          "median_ns": 148.5781,
+          "min_ns": 133.1911,
+          "max_ns": 177.4255,
+          "median_cycles": 416.49
+        }
+      ],
+      "stride_sweep": [
+        {
+          "stride_elements": 1,
+          "stride_bytes": 4,
+          "median_ns": 0.2999,
+          "effective_bw_gbs": 13.3369
+        },
+        {
+          "stride_elements": 2,
+          "stride_bytes": 8,
+          "median_ns": 0.7135,
+          "effective_bw_gbs": 5.6064
+        },
+        {
+          "stride_elements": 4,
+          "stride_bytes": 16,
+          "median_ns": 1.2246,
+          "effective_bw_gbs": 3.2665
+        },
+        {
+          "stride_elements": 8,
+          "stride_bytes": 32,
+          "median_ns": 2.1173,
+          "effective_bw_gbs": 1.8892
+        },
+        {
+          "stride_elements": 16,
+          "stride_bytes": 64,
+          "median_ns": 4.1744,
+          "effective_bw_gbs": 0.9582
+        },
+        {
+          "stride_elements": 32,
+          "stride_bytes": 128,
+          "median_ns": 7.0797,
+          "effective_bw_gbs": 0.565
+        },
+        {
+          "stride_elements": 64,
+          "stride_bytes": 256,
+          "median_ns": 7.8911,
+          "effective_bw_gbs": 0.5069
+        },
+        {
+          "stride_elements": 128,
+          "stride_bytes": 512,
+          "median_ns": 7.6599,
+          "effective_bw_gbs": 0.5222
+        }
+      ],
+      "stack_probe": {
+        "direction": "downward",
+        "avg_frame_bytes": 112,
+        "frames": [
+          {
+            "depth": 0,
+            "address": "0x000000c6c89fbc00",
+            "delta_bytes": 0
+          },
+          {
+            "depth": 1,
+            "address": "0x000000c6c89fbb90",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 2,
+            "address": "0x000000c6c89fbb20",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 3,
+            "address": "0x000000c6c89fbab0",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 4,
+            "address": "0x000000c6c89fba40",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 5,
+            "address": "0x000000c6c89fb9d0",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 6,
+            "address": "0x000000c6c89fb960",
+            "delta_bytes": -112
+          },
+          {
+            "depth": 7,
+            "address": "0x000000c6c89fb8f0",
+            "delta_bytes": -112
+          }
+        ]
+      },
+      "iron_law": {
+        "instruction_count": 100000000,
+        "cpi": 1.0,
+        "clock_ghz": 3.5,
+        "theoretical_ms": 28.571429
+      }
+    }
+  }
+}

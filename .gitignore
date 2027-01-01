@@ -1,0 +1,14 @@
+build/
+legacy/
+*.docx
+*.local
+results/*.json
+results/*.csv
+!results/combined_results.json
+!results/combined_calling_conventions.csv
+*.exe
+*.o
+*.out
+__pycache__/
+*.pyc
+.DS_Store
